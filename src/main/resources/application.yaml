@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: product-customer-support
+
+
+  mongodb:
+    # Override with the MONGODB_URI environment variable.
+    uri: ${MONGODB_URI:mongodb://localhost:27017/product_support}
+
+  ai:
+    openai:
+      # Set OPENAI_API_KEY in the environment. Never commit a real key to this file.
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-6-luna}
+
+# Folders read by IngestionService (relative to the project root)
+ingest:
+  pdf-folder: data/pdf
+  markdown-folder: data/markdown
+
+# Actuator: only the health endpoint, served on a separate management port.
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health
+    jmx:
+      exposure:
+        exclude: "*"
+  endpoint:
+    health:
+      show-details: never
