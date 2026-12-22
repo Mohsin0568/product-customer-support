@@ -1,0 +1,111 @@
+{
+  "source": "Systa Electronics customer support FAQ",
+  "last_updated": "2026-02-01",
+  "faqs": [
+    {
+      "id": "FAQ-001",
+      "category": "shipping",
+      "question": "Is shipping free?",
+      "answer": "Standard shipping is free on orders of $50 or more. Orders below $50 pay a $5.99 standard shipping fee.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-002",
+      "category": "shipping",
+      "question": "How long does express shipping take?",
+      "answer": "Express shipping takes 1-2 business days and costs $14.99. Same-day delivery is available in select cities for $24.99.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-003",
+      "category": "shipping",
+      "question": "Do you ship outside the United States?",
+      "answer": "We ship to Canada and the United Kingdom. International orders take 7-14 business days. Customs duties and import taxes are paid by the buyer.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-004",
+      "category": "returns",
+      "question": "How long do I have to return an item?",
+      "answer": "You can return most items within 30 days of delivery. Items must be unused and in their original packaging.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-005",
+      "category": "returns",
+      "question": "Can I return an opened laptop?",
+      "answer": "Yes, within 30 days of delivery. A 15% restocking fee applies to opened computers, tablets and monitors unless the item is defective.",
+      "related_sku": ["NB-14-PRO", "NB-13-AIR", "TB-10", "MN-27-4K"]
+    },
+    {
+      "id": "FAQ-006",
+      "category": "returns",
+      "question": "Can I return opened earbuds or chargers?",
+      "answer": "Opened audio accessories and chargers cannot be returned for hygiene reasons unless they are defective. Unopened items can be returned within 30 days.",
+      "related_sku": ["EB-20", "CH-65W"]
+    },
+    {
+      "id": "FAQ-007",
+      "category": "returns",
+      "question": "When will I receive my refund?",
+      "answer": "Refunds are issued 5-7 business days after our warehouse receives your return. It may take another 5-10 business days for the refund to appear on your card.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-008",
+      "category": "warranty",
+      "question": "How long is the warranty?",
+      "answer": "Most products have a 12-month limited warranty from the date of purchase. Chargers and cables have a 6-month warranty.",
+      "related_sku": ["CH-65W"]
+    },
+    {
+      "id": "FAQ-009",
+      "category": "warranty",
+      "question": "What is NovaCare+?",
+      "answer": "NovaCare+ is an optional extended plan that extends the warranty to 2 years from the date of purchase. It must be bought within 30 days of your order.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-010",
+      "category": "account",
+      "question": "How do I track my order?",
+      "answer": "You receive a tracking number by email when your order ships. You can also check the status under Account > Orders in the Systa app.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-011",
+      "category": "account",
+      "question": "Can I change my delivery address?",
+      "answer": "Yes, free of charge until the order is handed to the carrier. After dispatch, the change must be requested through the carrier and may cost $10.",
+      "related_sku": null
+    },
+    {
+      "id": "FAQ-012",
+      "category": "products",
+      "question": "How long does the WH-900 battery last?",
+      "answer": "The WH-900 headphones last up to 40 hours with Active Noise Cancellation off and up to 30 hours with it on.",
+      "related_sku": ["WH-900"]
+    },
+    {
+      "id": "FAQ-013",
+      "category": "products",
+      "question": "Can the WH-900 connect to two devices at once?",
+      "answer": "Yes, the WH-900 supports multipoint Bluetooth. You can turn it off in the Systa Connect app under Settings > Connections.",
+      "related_sku": ["WH-900"]
+    },
+    {
+      "id": "FAQ-014",
+      "category": "setup",
+      "question": "How many devices can the SmartHome Hub Mini support?",
+      "answer": "The SmartHome Hub Mini supports up to 50 devices using Zigbee 3.0 and 2.4 GHz Wi-Fi. It does not support 5 GHz Wi-Fi networks.",
+      "related_sku": ["SH-HUB"]
+    },
+    {
+      "id": "FAQ-015",
+      "category": "setup",
+      "question": "Do smart home automations work during an internet outage?",
+      "answer": "Yes. Scenes and automations run locally on the SmartHome Hub Mini, so they keep working when the internet is down.",
+      "related_sku": ["SH-HUB"]
+    }
+  ]
+}

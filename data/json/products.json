@@ -1,0 +1,152 @@
+{
+  "store": "Systa Electronics",
+  "currency": "USD",
+  "last_updated": "2026-02-01",
+  "products": [
+    {
+      "sku": "NB-14-PRO",
+      "name": "NovaBook 14 Pro",
+      "category": "laptops",
+      "price_usd": 1199.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 149.00 },
+      "specs": { "processor": "12-core, up to 4.8 GHz", "memory": "16 GB (upgradeable to 32 GB)", "storage": "512 GB SSD", "display": "14-inch 2.8K, 120 Hz", "weight_kg": 1.5 },
+      "tags": ["laptop", "work", "creative", "premium"],
+      "description": "A high-performance 14-inch laptop for software development, video editing and multitasking."
+    },
+    {
+      "sku": "NB-13-AIR",
+      "name": "NovaBook 13 Air",
+      "category": "laptops",
+      "price_usd": 899.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 119.00 },
+      "specs": { "processor": "8-core, up to 4.2 GHz", "memory": "8 GB (not upgradeable)", "storage": "256 GB SSD", "display": "13.3-inch Full HD, 60 Hz", "weight_kg": 1.2 },
+      "tags": ["laptop", "student", "portable", "everyday"],
+      "description": "A light and portable 13-inch laptop for students, writing and everyday browsing."
+    },
+    {
+      "sku": "TB-10",
+      "name": "Systa Tab 10",
+      "category": "tablets",
+      "price_usd": 329.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 89.00 },
+      "specs": { "display": "10.4-inch 2K", "storage": "128 GB", "battery_hours": 12, "stylus_supported": true },
+      "tags": ["tablet", "reading", "notes", "media"],
+      "description": "A 10-inch tablet for reading, streaming and note-taking with an optional stylus."
+    },
+    {
+      "sku": "WH-900",
+      "name": "Systa WH-900 Wireless Headphones",
+      "category": "audio",
+      "price_usd": 249.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 49.00 },
+      "specs": { "type": "over-ear", "noise_cancellation": "Active (ANC)", "battery_hours_anc_off": 40, "battery_hours_anc_on": 30, "bluetooth": "5.3", "multipoint": true },
+      "tags": ["headphones", "noise-cancelling", "travel", "wireless"],
+      "description": "Over-ear wireless headphones with active noise cancellation and up to 40 hours of battery life."
+    },
+    {
+      "sku": "EB-20",
+      "name": "Systa EarBuds Lite",
+      "category": "audio",
+      "price_usd": 79.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": null,
+      "specs": { "type": "in-ear", "noise_cancellation": "None", "battery_hours": 6, "charging_case_hours": 18, "water_resistance": "IPX4" },
+      "tags": ["earbuds", "gym", "budget", "wireless"],
+      "description": "Lightweight true wireless earbuds with IPX4 water resistance for workouts and commuting."
+    },
+    {
+      "sku": "SP-SMART",
+      "name": "Systa Smart Speaker",
+      "category": "smart-home",
+      "price_usd": 99.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": null,
+      "specs": { "connectivity": "Wi-Fi 2.4/5 GHz, Bluetooth 5.0", "voice_assistant": "Built-in", "speaker_drivers": 2 },
+      "tags": ["speaker", "voice", "music", "smart-home"],
+      "description": "A compact voice-controlled speaker for music, timers and smart home control."
+    },
+    {
+      "sku": "SH-HUB",
+      "name": "SmartHome Hub Mini",
+      "category": "smart-home",
+      "price_usd": 129.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 29.00 },
+      "specs": { "max_devices": 50, "protocols": ["Zigbee 3.0", "Wi-Fi 2.4 GHz"], "ethernet": true, "local_automations": true },
+      "tags": ["hub", "automation", "zigbee", "smart-home"],
+      "description": "A central hub for smart lights, plugs, locks and sensors that keeps automations running during internet outages."
+    },
+    {
+      "sku": "CAM-SEC",
+      "name": "SecureView Indoor Camera",
+      "category": "smart-home",
+      "price_usd": 69.00,
+      "in_stock": false,
+      "restock_expected": "2026-03-15",
+      "warranty_months": 12,
+      "extended_warranty": null,
+      "specs": { "resolution": "1080p", "night_vision": true, "field_of_view_degrees": 130, "two_way_audio": true },
+      "tags": ["camera", "security", "indoor", "smart-home"],
+      "description": "An indoor security camera with night vision and two-way audio. Cloud clips require a Systa Home Plus subscription."
+    },
+    {
+      "sku": "MN-27-4K",
+      "name": "UltraView 27 4K Monitor",
+      "category": "monitors",
+      "price_usd": 379.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 59.00 },
+      "specs": { "size_inches": 27, "resolution": "3840 x 2160", "refresh_rate_hz": 60, "panel": "IPS", "usb_c_power_delivery_w": 65 },
+      "tags": ["monitor", "4k", "office", "usb-c"],
+      "description": "A 27-inch 4K IPS monitor with USB-C charging for laptops and a slim bezel design."
+    },
+    {
+      "sku": "KB-MECH",
+      "name": "KeyForge Mechanical Keyboard",
+      "category": "accessories",
+      "price_usd": 139.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": null,
+      "specs": { "layout": "TKL (87 keys)", "switches": "Hot-swappable red linear", "connectivity": "USB-C wired, Bluetooth 5.1", "backlight": "RGB" },
+      "tags": ["keyboard", "gaming", "mechanical", "typing"],
+      "description": "A tenkeyless mechanical keyboard with hot-swappable switches and wired or Bluetooth connection."
+    },
+    {
+      "sku": "MS-ERG",
+      "name": "ErgoPro Wireless Mouse",
+      "category": "accessories",
+      "price_usd": 59.00,
+      "in_stock": true,
+      "warranty_months": 12,
+      "extended_warranty": { "plan": "NovaCare+", "years": 2, "price_usd": 19.00 },
+      "specs": { "shape": "Vertical ergonomic", "dpi_max": 4000, "battery_months": 4, "connectivity": "2.4 GHz USB receiver, Bluetooth" },
+      "tags": ["mouse", "ergonomic", "office", "wireless"],
+      "description": "A vertical wireless mouse designed to reduce wrist strain during long working sessions."
+    },
+    {
+      "sku": "CH-65W",
+      "name": "PowerCore 65W Charger",
+      "category": "accessories",
+      "price_usd": 49.00,
+      "in_stock": true,
+      "warranty_months": 6,
+      "extended_warranty": null,
+      "specs": { "output": "65W USB-C Power Delivery", "ports": 2, "gan_technology": true, "cable_included": true },
+      "tags": ["charger", "usb-c", "laptop", "power"],
+      "description": "A compact 65W USB-C charger that powers NovaBook laptops and other USB-C devices."
+    }
+  ]
+}
