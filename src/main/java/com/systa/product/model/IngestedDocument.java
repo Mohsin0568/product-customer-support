@@ -12,6 +12,7 @@ import java.util.Objects;
 public record IngestedDocument(String content, Map<String, String> metadata) {
 
 	public static final String METADATA_FILE_NAME = "fileName";
+	public static final String METADATA_COLLECTION_NAME = "collectionName";
 
 	public IngestedDocument {
 		Objects.requireNonNull(content, "content must not be null");
