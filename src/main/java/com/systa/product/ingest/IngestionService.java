@@ -5,20 +5,23 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 
 import com.systa.product.model.IngestedDocument;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /**
- * Ingests the PDF and Markdown folders of the knowledge base.
- * Each method reads one exact folder through {@link FileDocumentReader}.
+ * Ingests the PDF and Markdown folders of the knowledge base, or one file from either folder.
+ * Each method reads through {@link FileDocumentReader}.
  * Configured folders must be subfolders of the project root; anything else fails at startup.
  */
 @Service
 public class IngestionService {
 
 	private static final Path PROJECT_ROOT = Path.of("").toAbsolutePath().normalize();
+	private static final List<String> PDF_EXTENSIONS = List.of("pdf");
+	private static final List<String> MARKDOWN_EXTENSIONS = List.of("md", "markdown");
 
 	private final FileDocumentReader reader;
 	private final Path pdfFolder;
@@ -48,6 +51,49 @@ public class IngestionService {
 	 */
 	public List<IngestedDocument> ingestMarkdownDocuments() {
 		return reader.readFolder(markdownFolder);
+	}
+
+	/**
+	 * Reads one PDF file from the PDF folder.
+	 *
+	 * @param fileName the file name, for example {@code returns-policy.pdf}; it must sit directly in the PDF folder
+	 * @return a list with the one document for the file
+	 * @throws IllegalArgumentException if the name is blank, is not a PDF file name, names a path outside the
+	 *                                  folder, or the file is missing or a symbolic link
+	 */
+	public List<IngestedDocument> ingestPdfFile(String fileName) {
+		return List.of(reader.readPdf(resolveFile(pdfFolder, fileName, PDF_EXTENSIONS)));
+	}
+
+	/**
+	 * Reads one Markdown file from the Markdown folder.
+	 *
+	 * @param fileName the file name, for example {@code faq.md}; it must sit directly in the Markdown folder
+	 * @return a list with the one document for the file
+	 * @throws IllegalArgumentException if the name is blank, is not a Markdown file name, names a path outside the
+	 *                                  folder, or the file is missing or a symbolic link
+	 */
+	public List<IngestedDocument> ingestMarkdownFile(String fileName) {
+		return List.of(reader.readMarkdown(resolveFile(markdownFolder, fileName, MARKDOWN_EXTENSIONS)));
+	}
+
+	/**
+	 * Resolves a bare file name against its folder. Names with a path separator or a {@code ..} segment,
+	 * absolute names, and names with another extension are rejected before any file is touched.
+	 */
+	private static Path resolveFile(Path folder, String fileName, List<String> extensions) {
+		if (fileName == null || fileName.isBlank()) {
+			throw new IllegalArgumentException("file name must not be blank");
+		}
+		Path file = folder.resolve(fileName).normalize();
+		if (!folder.equals(file.getParent())) {
+			throw new IllegalArgumentException("File must sit directly in " + folder + ": " + fileName);
+		}
+		String lower = fileName.toLowerCase(Locale.ROOT);
+		if (extensions.stream().noneMatch(extension -> lower.endsWith("." + extension))) {
+			throw new IllegalArgumentException("Unsupported file type for " + fileName + ", expected one of " + extensions);
+		}
+		return file;
 	}
 
 	/**
