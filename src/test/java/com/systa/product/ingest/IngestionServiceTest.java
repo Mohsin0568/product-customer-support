@@ -124,6 +124,90 @@ class IngestionServiceTest {
 	}
 
 	@Test
+	@DisplayName("Reads one named PDF file from the PDF folder")
+	void ingestPdfFile_fileNameInPdfFolder_readsThatFile() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+		when(reader.readPdf(PDF_FOLDER.resolve("returns-policy.pdf"))).thenReturn(
+				new IngestedDocument("Return policy\n", Map.of("fileName", "returns-policy.pdf")));
+
+		List<IngestedDocument> result = service.ingestPdfFile("returns-policy.pdf");
+
+		assertThat(result).containsExactly(
+				new IngestedDocument("Return policy\n", Map.of("fileName", "returns-policy.pdf")));
+		verify(reader).readPdf(PDF_FOLDER.resolve("returns-policy.pdf"));
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
+	@DisplayName("Reads one named Markdown file from the Markdown folder")
+	void ingestMarkdownFile_fileNameInMarkdownFolder_readsThatFile() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+		when(reader.readMarkdown(MARKDOWN_FOLDER.resolve("faq.md"))).thenReturn(
+				new IngestedDocument("# FAQ\n", Map.of("fileName", "faq.md")));
+
+		List<IngestedDocument> result = service.ingestMarkdownFile("faq.md");
+
+		assertThat(result).containsExactly(new IngestedDocument("# FAQ\n", Map.of("fileName", "faq.md")));
+		verify(reader).readMarkdown(MARKDOWN_FOLDER.resolve("faq.md"));
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
+	@DisplayName("Rejects a PDF file name that climbs out of the PDF folder, without reading")
+	void ingestPdfFile_parentTraversal_isRejectedBeforeReading() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+
+		assertThatThrownBy(() -> service.ingestPdfFile("../secret.pdf"))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessage("File must sit directly in " + PDF_FOLDER + ": ../secret.pdf");
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
+	@DisplayName("Rejects an absolute PDF path, without reading")
+	void ingestPdfFile_absolutePath_isRejectedBeforeReading() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+
+		assertThatThrownBy(() -> service.ingestPdfFile("/etc/passwd.pdf"))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessage("File must sit directly in " + PDF_FOLDER + ": /etc/passwd.pdf");
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
+	@DisplayName("Rejects a PDF file name that points into a sub-folder, without reading")
+	void ingestPdfFile_subfolderName_isRejectedBeforeReading() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+
+		assertThatThrownBy(() -> service.ingestPdfFile("archive/returns.pdf"))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessage("File must sit directly in " + PDF_FOLDER + ": archive/returns.pdf");
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
+	@DisplayName("Rejects a Markdown file name with a PDF extension, without reading")
+	void ingestMarkdownFile_pdfExtension_isRejectedBeforeReading() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+
+		assertThatThrownBy(() -> service.ingestMarkdownFile("returns.pdf"))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessage("Unsupported file type for returns.pdf, expected one of [md, markdown]");
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
+	@DisplayName("Rejects a blank PDF file name, without reading")
+	void ingestPdfFile_blankName_isRejectedBeforeReading() {
+		service = new IngestionService(reader, "data/pdf", "data/markdown");
+
+		assertThatThrownBy(() -> service.ingestPdfFile("  "))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessage("file name must not be blank");
+		verifyNoMoreInteractions(reader);
+	}
+
+	@Test
 	@DisplayName("Rejects an empty folder setting")
 	void constructor_emptyValue_isRejected() {
 		assertThatThrownBy(() -> new IngestionService(reader, "", "data/markdown"))

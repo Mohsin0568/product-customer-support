@@ -78,7 +78,16 @@ public class FileDocumentReader {
 		return Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS);
 	}
 
-	private IngestedDocument readPdf(Path file) {
+	/**
+	 * Reads one PDF file.
+	 *
+	 * @param file the PDF file to read
+	 * @return the document with the file's extracted text and file name
+	 * @throws IllegalArgumentException if {@code file} is missing, is not a regular file, or is a symbolic link
+	 * @throws UncheckedIOException     if the file cannot be read or is not a valid PDF
+	 */
+	public IngestedDocument readPdf(Path file) {
+		requireRegularFile(file);
 		try (PDDocument pdf = Loader.loadPDF(file.toFile())) {
 			return toDocument(new PDFTextStripper().getText(pdf), file);
 		} catch (IOException e) {
@@ -86,11 +95,26 @@ public class FileDocumentReader {
 		}
 	}
 
-	private IngestedDocument readMarkdown(Path file) {
+	/**
+	 * Reads one Markdown file as UTF-8.
+	 *
+	 * @param file the Markdown file to read
+	 * @return the document with the file's text and file name
+	 * @throws IllegalArgumentException if {@code file} is missing, is not a regular file, or is a symbolic link
+	 * @throws UncheckedIOException     if the file cannot be read
+	 */
+	public IngestedDocument readMarkdown(Path file) {
+		requireRegularFile(file);
 		try {
 			return toDocument(Files.readString(file, StandardCharsets.UTF_8), file);
 		} catch (IOException e) {
 			throw new UncheckedIOException("Failed to read Markdown file " + file, e);
+		}
+	}
+
+	private void requireRegularFile(Path file) {
+		if (!isRegularFileNotLink(file)) {
+			throw new IllegalArgumentException("Not a regular file (missing, or a symbolic link): " + file);
 		}
 	}
 
