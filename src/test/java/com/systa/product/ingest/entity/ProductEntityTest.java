@@ -18,7 +18,7 @@ class ProductEntityTest {
 		specs.put("processor", "8-core, up to 4.2 GHz");
 		specs.put("weight_kg", 1.2);
 		ProductEntity product = ProductEntity.builder()
-				.mongoId("65f0c0ffee")
+				.id("65f0c0ffee")
 				.sku("NB-13-AIR")
 				.name("NovaBook 13 Air")
 				.category("laptops")

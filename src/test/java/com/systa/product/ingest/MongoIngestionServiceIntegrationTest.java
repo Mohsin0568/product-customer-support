@@ -86,13 +86,13 @@ class MongoIngestionServiceIntegrationTest {
 						category: shipping
 						question: Is shipping free?
 						answer: Standard shipping is free on orders of $50 or more.""",
-						Map.of("collectionName", "faq")),
+						Map.of("collectionName", "faq", "category", "shipping")),
 				new IngestedDocument("""
 						id: FAQ-004
 						category: returns
 						question: How long do I have to return an item?
 						answer: You can return most items within 30 days of delivery.""",
-						Map.of("collectionName", "faq")));
+						Map.of("collectionName", "faq", "category", "returns")));
 	}
 
 	@Test
@@ -131,6 +131,25 @@ class MongoIngestionServiceIntegrationTest {
 						specs.weight_kg: 1.2
 						tags: laptop, student, portable
 						description: A light and portable 13-inch laptop for students.""",
+						Map.of("collectionName", "products", "category", "laptops")));
+	}
+
+	@Test
+	@DisplayName("Ingests a product stored without a category, leaving the category key out of its metadata")
+	void ingestProductDocuments_embeddedProductWithoutCategory_returnsDocumentWithoutCategoryKey() {
+		productRepository.save(ProductEntity.builder()
+				.sku("TB-10")
+				.name("Systa Tab 10")
+				.priceUsd(329.0)
+				.build());
+
+		List<IngestedDocument> result = service.ingestProductDocuments();
+
+		assertThat(result).containsExactly(
+				new IngestedDocument("""
+						sku: TB-10
+						name: Systa Tab 10
+						price_usd: 329.0""",
 						Map.of("collectionName", "products")));
 	}
 

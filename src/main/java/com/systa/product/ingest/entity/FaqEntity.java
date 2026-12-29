@@ -24,7 +24,7 @@ public class FaqEntity {
 	public static final String COLLECTION = "faq";
 
 	@Id
-	private String mongoId;
+	private String id;
 
 	@Field("id")
 	private String faqId;

@@ -1,5 +1,6 @@
 package com.systa.product.ingest;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -12,10 +13,13 @@ import org.springframework.stereotype.Service;
 
 /**
  * Ingests the FAQ and product collections of the MongoDB database through their repositories.
- * Each record becomes one {@link IngestedDocument}, with its collection name in metadata.
+ * Each record becomes one {@link IngestedDocument}, with its collection name in metadata and,
+ * when the record has one, its category.
  */
 @Service
 public class MongoIngestionService {
+
+	private static final String METADATA_CATEGORY = "category";
 
 	private final FaqRepository faqRepository;
 	private final ProductRepository productRepository;
@@ -33,7 +37,7 @@ public class MongoIngestionService {
 	public List<IngestedDocument> ingestFaqDocuments() {
 		return faqRepository.findAll().stream()
 				.map(faq -> new IngestedDocument(faq.toText(),
-						Map.of(IngestedDocument.METADATA_COLLECTION_NAME, FaqEntity.COLLECTION)))
+						metadata(FaqEntity.COLLECTION, faq.getCategory())))
 				.toList();
 	}
 
@@ -45,7 +49,20 @@ public class MongoIngestionService {
 	public List<IngestedDocument> ingestProductDocuments() {
 		return productRepository.findAll().stream()
 				.map(product -> new IngestedDocument(product.toText(),
-						Map.of(IngestedDocument.METADATA_COLLECTION_NAME, ProductEntity.COLLECTION)))
+						metadata(ProductEntity.COLLECTION, product.getCategory())))
 				.toList();
+	}
+
+	/**
+	 * Builds the metadata for one record. The category key is left out when the record has no category,
+	 * because {@code Map.of} rejects null values and one such record would otherwise fail the whole batch.
+	 */
+	private static Map<String, String> metadata(String collectionName, String category) {
+		Map<String, String> metadata = new HashMap<>();
+		metadata.put(IngestedDocument.METADATA_COLLECTION_NAME, collectionName);
+		if (category != null) {
+			metadata.put(METADATA_CATEGORY, category);
+		}
+		return metadata;
 	}
 }
