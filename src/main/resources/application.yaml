@@ -19,6 +19,12 @@ spring:
 ingest:
   pdf-folder: data/pdf
   markdown-folder: data/markdown
+  # Chunking: largest chunk in estimated tokens, overlap between neighbouring chunks as a percentage
+  # of that size, and the token estimate (characters per token).
+  chunk:
+    max-tokens: 400
+    overlap-percent: 15
+    chars-per-token: 4
 
 # Actuator: only the health endpoint, served on a separate management port.
 management:
