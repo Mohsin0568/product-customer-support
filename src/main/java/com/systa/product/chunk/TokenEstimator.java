@@ -1,7 +1,8 @@
-package com.systa.product.ingest.chunk;
+package com.systa.product.chunk;
 
 import java.util.Objects;
 
+import com.systa.product.chunk.config.ChunkProperties;
 import org.springframework.stereotype.Component;
 
 /**

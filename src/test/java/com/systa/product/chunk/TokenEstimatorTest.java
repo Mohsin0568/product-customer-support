@@ -1,8 +1,9 @@
-package com.systa.product.ingest.chunk;
+package com.systa.product.chunk;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.systa.product.chunk.config.ChunkProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

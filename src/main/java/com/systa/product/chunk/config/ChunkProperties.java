@@ -1,4 +1,4 @@
-package com.systa.product.ingest.chunk;
+package com.systa.product.chunk.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
