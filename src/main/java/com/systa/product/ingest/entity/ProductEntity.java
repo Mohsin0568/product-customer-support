@@ -25,7 +25,7 @@ public class ProductEntity {
 	public static final String COLLECTION = "products";
 
 	@Id
-	private String mongoId;
+	private String id;
 
 	private String sku;
 

@@ -11,7 +11,7 @@ class FaqEntityTest {
 	@DisplayName("Renders every declared field as one line in a fixed order")
 	void toText_allFields_oneLinePerFieldInFixedOrder() {
 		FaqEntity faq = FaqEntity.builder()
-				.mongoId("65f0c0ffee")
+				.id("65f0c0ffee")
 				.faqId("FAQ-001")
 				.category("shipping")
 				.question("Is shipping free?")
@@ -29,9 +29,9 @@ class FaqEntityTest {
 
 	@Test
 	@DisplayName("Leaves out the Mongo _id and null fields")
-	void toText_mongoIdAndNullFields_areLeftOut() {
+	void toText_idAndNullFields_areLeftOut() {
 		FaqEntity faq = FaqEntity.builder()
-				.mongoId("65f0c0ffee")
+				.id("65f0c0ffee")
 				.faqId("FAQ-002")
 				.question("How long is express shipping?")
 				.build();

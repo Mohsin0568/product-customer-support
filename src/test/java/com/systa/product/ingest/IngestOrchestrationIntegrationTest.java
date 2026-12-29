@@ -148,6 +148,7 @@ class IngestOrchestrationIntegrationTest {
 		productRepository.save(ProductEntity.builder()
 				.sku("TB-10")
 				.name("Systa Tab 10")
+				.category("tablets")
 				.priceUsd(329.0)
 				.build());
 	}
@@ -158,14 +159,15 @@ class IngestOrchestrationIntegrationTest {
 				category: account
 				question: How do I reset my password?
 				answer: Use the reset link on the login page.""",
-				Map.of("collectionName", "faq"));
+				Map.of("collectionName", "faq", "category", "account"));
 	}
 
 	private static IngestedDocument productDocument() {
 		return new IngestedDocument("""
 				sku: TB-10
 				name: Systa Tab 10
+				category: tablets
 				price_usd: 329.0""",
-				Map.of("collectionName", "products"));
+				Map.of("collectionName", "products", "category", "tablets"));
 	}
 }
