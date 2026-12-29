@@ -2,9 +2,12 @@ package com.systa.product.chunk;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import com.systa.product.chunk.config.ChunkingConfiguration;
 import com.systa.product.ingest.FileDocumentReader;
@@ -20,20 +23,32 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
  */
 class MarkdownChunkerIntegrationTest {
 
-	private static final Path MARKDOWN_FIXTURES = Path.of("src/test/resources/ingest-data/markdown");
-
 	private final ApplicationContextRunner runner = new ApplicationContextRunner()
 			.withUserConfiguration(ChunkingConfiguration.class, TokenEstimator.class, MarkdownChunker.class,
 					FileDocumentReader.class);
+
+	/**
+	 * The fixture folder on the test classpath. Resolving it this way works from any working directory.
+	 */
+	private static Path markdownFixtures() {
+		final URL resource = MarkdownChunkerIntegrationTest.class.getClassLoader()
+				.getResource("ingest-data/markdown");
+		Objects.requireNonNull(resource, "ingest-data/markdown must be on the test classpath");
+		try {
+			return Path.of(resource.toURI());
+		} catch (final URISyntaxException e) {
+			throw new IllegalStateException("Markdown fixture folder has an invalid URI: " + resource, e);
+		}
+	}
 
 	@Test
 	@DisplayName("Chunks the Markdown fixture into one chunk and ignores the unsupported file beside it")
 	void chunk_markdownFixtureFolder_returnsOneChunkForTheFaqFile() {
 		runner.run(context -> {
-			List<IngestedDocument> documents = context.getBean(FileDocumentReader.class)
-					.readFolder(MARKDOWN_FIXTURES);
+			final List<IngestedDocument> documents = context.getBean(FileDocumentReader.class)
+					.readFolder(markdownFixtures());
 
-			List<IngestedChunk> result = documents.stream()
+			final List<IngestedChunk> result = documents.stream()
 					.flatMap(document -> context.getBean(MarkdownChunker.class).chunk(document).stream())
 					.toList();
 
