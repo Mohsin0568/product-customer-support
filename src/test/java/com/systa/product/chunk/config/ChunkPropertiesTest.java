@@ -1,4 +1,4 @@
-package com.systa.product.ingest.chunk;
+package com.systa.product.chunk.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

@@ -1,4 +1,4 @@
-package com.systa.product.ingest.chunk;
+package com.systa.product.chunk.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -33,6 +33,9 @@ class ChunkingConfigurationTest {
 	@DisplayName("Fails startup when a chunk setting is out of range")
 	void chunkProperties_zeroMaxTokens_failsStartup() {
 		runner.withPropertyValues("ingest.chunk.max-tokens=0")
-				.run(context -> assertThat(context).hasFailed());
+				.run(context -> assertThat(context).hasFailed()
+						.getFailure()
+						.hasRootCauseInstanceOf(IllegalArgumentException.class)
+						.hasRootCauseMessage("ingest.chunk.max-tokens must be from 1 to 8192: 0"));
 	}
 }
